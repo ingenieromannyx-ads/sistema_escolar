@@ -1,0 +1,558 @@
+
+/* =====================================
+   ESTILOS GENERALES
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #102d50, #164b78, #2676a8);
+    color: #263238;
+    min-height: 100vh;
+    padding: 30px 20px;
+}
+
+/* =====================================
+   PANEL DE CONSULTA DE CLAVE
+===================================== */
+
+.panel-busqueda {
+    width: 100%;
+    max-width: 480px;
+    margin: 75px auto 35px;
+    padding: 45px 38px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+    text-align: center;
+    animation: aparecer 0.6s ease;
+}
+
+.panel-busqueda::before {
+    content: "S";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 22px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #164b78, #2795c7);
+    color: white;
+    font-size: 38px;
+    font-weight: bold;
+    box-shadow: 0 8px 20px rgba(22, 75, 120, 0.25);
+}
+
+.panel-busqueda h1 {
+    color: #173d62;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.panel-busqueda p {
+    color: #748294;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.panel-busqueda form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    text-align: left;
+}
+
+.panel-busqueda label {
+    color: #244968;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.panel-busqueda input {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #d8e1eb;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #263238;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.panel-busqueda input:focus {
+    border-color: #2785bd;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(39, 133, 189, 0.12);
+}
+
+.panel-busqueda button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #164b78, #247fb3);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.panel-busqueda button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(22, 75, 120, 0.25);
+}
+
+.panel-busqueda .mensaje-error {
+    margin-top: 20px;
+    padding: 13px;
+    border-radius: 9px;
+    background: #fff0f0;
+    color: #b42332;
+    font-size: 14px;
+}
+
+/* =====================================
+   REPORTE DE CALIFICACIONES
+===================================== */
+
+.contenedor {
+    width: 100%;
+    max-width: 1250px;
+    margin: 20px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+}
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 2px solid #e6edf4;
+    padding-bottom: 22px;
+    margin-bottom: 28px;
+}
+
+.logo h2 {
+    color: #164b78;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.logo p {
+    color: #8793a1;
+    margin-top: 6px;
+    font-size: 14px;
+}
+
+.titulo {
+    text-align: right;
+}
+
+.titulo h1 {
+    color: #173d62;
+    font-size: 26px;
+}
+
+.titulo p {
+    color: #8793a1;
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+/* =====================================
+   DATOS DEL ALUMNO
+===================================== */
+
+.datos-alumno {
+    margin-bottom: 28px;
+}
+
+.datos-alumno h2 {
+    color: #164b78;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.datos-grid {
+    display: grid;
+    grid-template-columns: 2fr 2fr 1fr 1fr;
+    gap: 18px;
+    background: #f4f8fc;
+    padding: 22px;
+    border: 1px solid #e5edf5;
+    border-radius: 12px;
+}
+
+.datos-grid strong {
+    display: block;
+    color: #52718e;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 7px;
+}
+
+.datos-grid span {
+    color: #203b55;
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   TABLA
+===================================== */
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    min-width: 780px;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+thead th {
+    background: #164b78;
+    color: white;
+    padding: 15px 10px;
+    border: 1px solid #dce5ed;
+    font-size: 13px;
+}
+
+tbody td {
+    padding: 14px 10px;
+    border: 1px solid #e5ebf1;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+    background: #f7fafd;
+}
+
+tbody tr:hover {
+    background: #edf5fb;
+}
+
+.materia {
+    text-align: left;
+    color: #164b78;
+    background: #edf4fa;
+    min-width: 155px;
+    font-weight: 700;
+}
+
+/* =====================================
+   CALIFICACIONES
+===================================== */
+
+.reprobatoria {
+    background: #ffe3e5 !important;
+    color: #bd2635 !important;
+    font-weight: 800;
+}
+
+.aprobatoria {
+    background: #ddf5e5 !important;
+    color: #18733c !important;
+    font-weight: 800;
+}
+
+.promedio {
+    background: #eaf1f8;
+    color: #164b78;
+    font-weight: 800;
+}
+
+tfoot th {
+    background: #164b78;
+    color: white;
+    padding: 16px 10px;
+    border: 1px solid #dce5ed;
+}
+
+#promedioGeneral {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+/* =====================================
+   LEYENDA
+===================================== */
+
+.leyenda {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.referencia {
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.leyenda .reprobatoria {
+    background: #ffe3e5;
+    color: #bd2635;
+}
+
+.leyenda .aprobatoria {
+    background: #ddf5e5;
+    color: #18733c;
+}
+
+/* =====================================
+   PIE DE PÁGINA
+===================================== */
+
+footer {
+    text-align: center;
+    border-top: 1px solid #e5ebf1;
+    margin-top: 30px;
+    padding-top: 20px;
+    color: #8995a2;
+    font-size: 13px;
+}
+
+/* =====================================
+   BOTONES
+===================================== */
+
+.botones {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 28px auto;
+}
+
+.botones form {
+    margin: 0;
+}
+
+.btn-salir,
+.btn-pdf {
+    border: none;
+    padding: 14px 32px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-salir {
+    background: #c03945;
+}
+
+.btn-salir:hover {
+    background: #982c36;
+    transform: translateY(-2px);
+}
+
+.btn-pdf {
+    background: #164b78;
+}
+
+.btn-pdf:hover {
+    background: #0d3557;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   ANIMACIÓN
+===================================== */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   IMPRESIÓN Y PDF
+===================================== */
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .contenedor {
+        max-width: none;
+        box-shadow: none;
+        border-radius: 0;
+        padding: 10px;
+    }
+
+    .botones {
+        display: none;
+    }
+
+    .tabla-contenedor {
+        overflow: visible;
+    }
+
+    table {
+        min-width: 0;
+    }
+
+    @page {
+        size: landscape;
+        margin: 10mm;
+    }
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 750px) {
+    body {
+        padding: 12px;
+    }
+
+    .contenedor {
+        padding: 20px 15px;
+    }
+
+    .encabezado {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .titulo {
+        text-align: center;
+    }
+
+    .datos-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .panel-busqueda {
+        margin-top: 45px;
+        padding: 35px 24px;
+    }
+}
+
+@media (max-width: 450px) {
+    .datos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .botones {
+        flex-direction: column;
+    }
+
+    .botones form,
+    .botones button {
+        width: 100%;
+    }
+
+    .panel-busqueda h1 {
+        font-size: 23px;
+    }
+}
+
+
+/* =====================================
+   VENTANA MODAL DE ERROR
+===================================== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(8, 25, 45, 0.72);
+    backdrop-filter: blur(5px);
+    animation: aparecer 0.25s ease;
+}
+
+.modal-contenido {
+    width: 100%;
+    max-width: 390px;
+    padding: 35px 28px;
+    background: #ffffff;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.25);
+}
+
+.modal-icono {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #ffe3e5;
+    color: #bd2635;
+    font-size: 38px;
+    font-weight: 800;
+}
+
+.modal-contenido h2 {
+    color: #173d62;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.modal-contenido p {
+    color: #68798a;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+.modal-contenido button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: #164b78;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.modal-contenido button:hover {
+    background: #0d3557;
+    transform: translateY(-2px);
+}
+
