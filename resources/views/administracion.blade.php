@@ -39,14 +39,19 @@
             </a>
         </div>
 
-        <div class="card">
-            <div class="icon">✉️</div>
-            <h3>Enviar mensaje</h3>
-            <p>Accede al apartado de comunicación para enviar avisos y mensajes.</p>
-            <a href="{{ url('/admin/mensajes') }}" class="action green">
-                Enviar mensaje
-            </a>
-        </div>
+        
+
+<div class="card">
+    <div class="icon">✉️</div>
+    <h3>Enviar mensaje</h3>
+    <p>Envía correos electrónicos a padres de familia y usuarios del sistema escolar.</p>
+
+    <a href="{{ route('enviar.mensaje') }}" class="action">
+        Redactar mensaje
+    </a>
+</div>
+
+
 
         <div class="card">
             <div class="icon">📋</div>

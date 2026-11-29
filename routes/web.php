@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Http\Controllers\RegistroUsuariosController;
 use App\Http\Controllers\ImportarExcelController;
+use App\Http\Controllers\EnviarMensajeController;
 
 // PÁGINA PRINCIPAL: LOGIN
 Route::get('/', function () {
@@ -112,3 +113,33 @@ Route::post('/cerrar-sesion', function (Request $request) {
 
     return redirect('/');
 })->name('logout');
+
+
+
+// PANTALLA PARA ENVIAR MENSAJES
+Route::get('/enviar-mensaje', function () {
+
+    if (!session()->has('usuario_id')) {
+        return redirect('/');
+    }
+
+    if (session('usuario_rol') !== 'administrador') {
+        return redirect('/');
+    }
+
+    return view('enviar_mensaje');
+
+})->name('enviar.mensaje');
+
+Route::post('/enviar-mensaje', function (Request $request) {
+    if (!session()->has('usuario_id')) {
+        return redirect('/');
+    }
+
+    if (session('usuario_rol') !== 'administrador') {
+        return redirect('/');
+    }
+
+    return app(EnviarMensajeController::class)->enviar($request);
+
+})->name('enviar.mensaje.procesar');

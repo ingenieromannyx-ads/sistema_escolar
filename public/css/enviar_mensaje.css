@@ -1,0 +1,213 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f4f9;
+    color: #263445;
+    min-height: 100vh;
+}
+
+.contenedor {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.encabezado {
+    background: #172d4d;
+    padding: 22px 8%;
+    color: white;
+    box-shadow: 0 3px 12px rgba(0,0,0,.15);
+}
+
+.logo h1 {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.logo span {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #cbd8e8;
+}
+
+.contenido {
+    width: 90%;
+    max-width: 750px;
+    margin: 45px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.07);
+}
+
+.titulo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.titulo h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+    color: #172d4d;
+}
+
+.titulo p {
+    color: #788596;
+    font-size: 14px;
+}
+
+.campo {
+    margin-bottom: 23px;
+}
+
+.campo label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 9px;
+    color: #263445;
+}
+
+.campo input,
+.campo textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d7dee8;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: .2s;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+    border-color: #2876bd;
+    box-shadow: 0 0 0 3px rgba(40,118,189,.10);
+}
+
+.campo input[readonly] {
+    background: #edf1f6;
+    color: #657386;
+    cursor: not-allowed;
+}
+
+.campo textarea {
+    min-height: 180px;
+    resize: vertical;
+}
+
+.btn-enviar {
+    width: 100%;
+    padding: 15px;
+    background: #176b45;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-enviar:hover {
+    background: #105536;
+}
+
+.btn-salir {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid #d7dee8;
+    color: #34445a;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.btn-salir:hover {
+    background: #edf1f6;
+}
+
+/* Ventana modal */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 25, 43, .65);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-contenido {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0,0,0,.2);
+}
+
+.icono-exito {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #e2f5e9;
+    color: #16834c;
+    font-size: 42px;
+    line-height: 65px;
+    font-weight: bold;
+}
+
+.modal-contenido h2 {
+    color: #172d4d;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.modal-contenido p {
+    color: #778395;
+    margin-bottom: 25px;
+}
+
+.btn-aceptar {
+    width: 100%;
+    padding: 13px;
+    background: #176b45;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-aceptar:hover {
+    background: #105536;
+}
+
+@media (max-width: 600px) {
+    .contenido {
+        margin: 25px auto;
+        padding: 23px 18px;
+    }
+
+    .encabezado {
+        padding: 20px;
+    }
+
+    .logo h1 {
+        font-size: 21px;
+    }
+}
