@@ -1,0 +1,315 @@
+*,
+*::before,
+*::after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+    font-family: "Roboto";
+}
+
+/* Imagen de Fondo */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.45)),
+                url("../img/logo.jpeg") no-repeat center / cover;
+}
+
+/* Encabezado */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 99;
+}
+
+.logo {
+    font-size: 2rem;
+    color: #fff;
+    user-select: none;
+}
+
+header .buttons {
+    display: flex;
+    gap: 16px;
+}
+
+header .buttons .btnEntrar,
+header .buttons .btnRegistrar {
+    height: 40px;
+    background: transparent;
+    border: 2px solid #fff;
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.6rem;
+    color: #fff;
+    font-weight: 500;
+    transition: 0.35s ease;
+}
+
+header .buttons .btnEntrar {
+    width: 100px;
+}
+
+header .buttons .btnRegistrar {
+    width: 130px;
+}
+
+header .buttons .btnEntrar:hover,
+header .buttons .btnRegistrar:hover {
+    background: #fff;
+    color: #162938;
+}
+
+/* Ventana Login / Registro */
+.wrapper {
+    position: relative;
+    width: 400px;
+    max-width: calc(100vw - 32px);
+    height: 440px;
+    background: rgba(22, 41, 56, 0.35);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transform: scale(0);
+    transition: transform 0.35s ease, height 0.25s ease;
+}
+
+.wrapper.active-popup,
+.wrapper.active-entrar {
+    transform: scale(1);
+}
+
+.wrapper .form_box {
+    width: 100%;
+    padding: 40px;
+    transition: transform 0.25s ease;
+}
+
+.wrapper .form_box.login {
+    transform: translateX(0);
+}
+
+.wrapper.active .form_box.login {
+    position: absolute;
+    transform: translateX(-420px);
+}
+
+.wrapper .form_box.register {
+    position: absolute;
+    transform: translateX(420px);
+}
+
+.wrapper.active .form_box.register {
+    position: relative;
+    transform: translateX(0);
+}
+
+.wrapper .icon_close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 45px;
+    height: 45px;
+    background: #fff;
+    font-size: 3rem;
+    color: #162938;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom-left-radius: 20px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.form_box h2 {
+    font-size: 3rem;
+    color: #fff;
+    text-align: center;
+}
+
+.input_box {
+    position: relative;
+    width: 100%;
+    height: 50px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.7);
+    margin: 30px 0;
+}
+
+.input_box label {
+    position: absolute;
+    top: 50%;
+    left: 5px;
+    transform: translateY(-50%);
+    font-size: 1.6rem;
+    color: #fff;
+    font-weight: 500;
+    pointer-events: none;
+    transition: 0.35s ease;
+}
+
+.input_box input:focus ~ label,
+.input_box input:valid ~ label {
+    top: -6px;
+    font-size: 1.3rem;
+}
+
+.input_box input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 1.6rem;
+    color: #fff;
+    font-weight: 600;
+    padding: 0 35px 0 5px;
+}
+
+.input_box .icon {
+    position: absolute;
+    right: 8px;
+    font-size: 2rem;
+    color: #fff;
+    line-height: 57px;
+}
+
+.btn_entrar,
+.btn_registro {
+    width: 100%;
+    height: 42px;
+    background: #fff;
+    border: none;
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.6rem;
+    color: #162938;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+/* Ajustes de altura del contenedor cuando se abre el registro */
+.wrapper.active {
+    height: 500px;
+}
+
+/* Solo para el bloque del selector de rol en el registro */
+.form_box.register .input_box:has(select#rol) {
+    height: auto;
+    min-height: 50px;
+    margin: 24px 0 10px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.form_box.register .input_box:has(select#rol) label {
+    position: static;
+    transform: none;
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 4px;
+    pointer-events: auto;
+}
+
+.form_box.register .input_box select#rol {
+    width: 100%;
+    height: 36px;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: #fff;
+    padding: 0 28px 4px 5px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+.form_box.register .input_box select#rol:invalid {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.form_box.register .input_box select#rol option {
+    background: #162938;
+    color: #fff;
+    font-size: 1.5rem;
+}
+
+.form_box.register .input_box select#rol option[disabled] {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+
+/* MODALES DE RESPUESTA DEL REGISTRO */
+.modal_respuesta {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(5px);
+    z-index: 200;
+}
+
+.modal_respuesta.contenido_oculto {
+    display: none;
+}
+
+.modal_respuesta_contenido {
+    width: 360px;
+    max-width: calc(100vw - 32px);
+    padding: 30px;
+    text-align: center;
+    background: rgba(22, 41, 56, 0.9);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    color: #fff;
+}
+
+.modal_respuesta_contenido h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.modal_respuesta_contenido p {
+    font-size: 1.6rem;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.modal_respuesta_contenido button {
+    width: 100%;
+    height: 42px;
+    border: none;
+    border-radius: 6px;
+    background: #fff;
+    color: #162938;
+    font-size: 1.6rem;
+    font-weight: 600;
+    cursor: pointer;
+}
